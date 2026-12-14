@@ -1,0 +1,20 @@
+/* Bổ sung riêng cho trang Luyện dịch (dùng chung listening.css). */
+.vi-q{font-size:22px;font-weight:800;line-height:1.4;letter-spacing:-.3px;margin:2px 0 14px}
+.hint-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--s2);border:1px dashed var(--border2);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.hint-box .pat{flex-basis:100%}
+.hint-box .lbl{font-size:12px;font-weight:700;color:var(--muted);margin-right:4px}
+.chip{background:var(--acc-dim);border:1px solid rgba(91,168,255,.35);color:var(--acc);border-radius:7px;padding:2px 10px;font-size:13.5px;font-weight:600}
+.inbox textarea{margin-bottom:6px}
+.alt{color:var(--muted);font-size:13.5px;margin-top:6px}
+.mistake{background:var(--bad-dim);border-left:3px solid var(--bad);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--text);margin-top:8px}
+.mistake b{color:var(--bad)}
+.faint{color:var(--faint)}
+.mix-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-8px 0 6px}
+.mix-row .btn{text-decoration:none}
+.mix-row .tot{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.lines .tx>div:first-child{font-weight:600}
+.lines .tx .blur{filter:blur(6px);user-select:none}
+.lines .tx .blur:hover{filter:none}
+.empty a{color:var(--acc)}
+@media(max-width:700px){.vi-q{font-size:19px}.mix-row .tot{margin-left:0;flex-basis:100%}}
+

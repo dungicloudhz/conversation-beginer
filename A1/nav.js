@@ -67,12 +67,16 @@
       ["Grammar-Relative-Reported.html", "🧩", "who / which / that và kể lại lời nói"],
       ["Grammar-Reference.html", "📚", "Bảng tra ngữ pháp"],
     ]},
+    { group: "🎧 Luyện nghe", items: [
+      ["Listening.html", "🎧", "Nghe chép theo chủ đề"],
+    ]},
     { group: "Tổng hợp & Luyện viết", items: [
       ["Master-Cheat-Sheet.html", "🗂️", "Master Cheat Sheet – Tổng hợp A1"],
       ["Master-Vocabulary.html", "📖", "Từ vựng A1 theo chủ đề"],
       ["Advanced-Vocabulary.html", "🚀", "Từ vựng nâng cao theo chủ đề"],
       ["Cheat-Sheet.html", "📋", "Cheat sheet toàn khóa"],
       ["Writing-Paragraphs.html", "✍️", "Viết đoạn văn theo chủ đề"],
+      ["Translate.html", "🇻🇳", "Luyện dịch câu Việt → Anh"],
     ]},
   ];
 

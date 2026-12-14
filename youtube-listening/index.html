@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Luyện nghe giao tiếp qua YouTube</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<!-- Ứng dụng một trang. Chạy tốt nhất qua server: python3 tools/server.py → http://localhost:8000
+     Thêm bài demo: tạo file trong data/lessons/ rồi thêm một thẻ <script> bên dưới. -->
+<header class="topbar">
+  <a class="brand" href="#/">🎬 <span>YouTube Listening</span></a>
+  <nav class="topnav">
+    <a href="#/">Thư viện</a>
+    <a href="#/import">＋ Thêm video</a>
+    <a href="#/notebook">⭐ Sổ từ</a>
+    <a href="../A1/index.html" class="ext">A1 ↗</a>
+  </nav>
+</header>
+<main id="app"></main>
+<div id="pop" class="pop" role="dialog" aria-label="Nghĩa của từ" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="js/util.js"></script>
+<script src="js/sync.js"></script>
+<script src="data/vocab-bank.js"></script>
+<script src="data/a1-vocab.js"></script>
+<script src="data/grammar-patterns.js"></script>
+<script src="data/a1-grammar.js"></script>
+<script src="data/lessons/demo-ordering-coffee.js"></script>
+<script src="data/lessons/demo-weekend-plans.js"></script>
+<script src="js/parsers.js"></script>
+<script src="js/player.js"></script>
+<script src="js/analyzer.js"></script>
+<script src="js/word-popup.js"></script>
+<script src="js/lesson.js"></script>
+<script src="js/tabs/transcript.js"></script>
+<script src="js/tabs/shadow.js"></script>
+<script src="js/tabs/cloze.js"></script>
+<script src="js/tabs/dictation.js"></script>
+<script src="js/tabs/vocab.js"></script>
+<script src="js/tabs/grammar.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
