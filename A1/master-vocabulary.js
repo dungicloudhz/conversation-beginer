@@ -9,6 +9,8 @@ var store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 store.done=store.done||{};store.own=store.own||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function ipaDiv(w){var p=window.A1_ipa?window.A1_ipa(w):'';return p?'<div class="ipa">'+esc(p)+'</div>':''}
+function addIpa(card,w){if(!card.querySelector('.ipa'))card.querySelector('.top').insertAdjacentHTML('afterend',ipaDiv(w))}
 function rx(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 
 /* ---- chuẩn hoá dữ liệu ---- */
@@ -105,7 +107,7 @@ function tpl(it){
   var hint=it.hint?'<div class="hint">💡 '+esc(it.hint)+'</div>':'';
   if(it.kind==='sent'){
     var hid=mode==='cloze';
-    var body='<div class="top"><span class="wd sentw'+(hid?'':' say')+'" data-en="'+esc(it.w)+'">'+(hid?'🇻🇳 '+esc(it.vi):esc(it.w))+'</span></div>'+
+    var body='<div class="top"><span class="wd sentw'+(hid?'':' say')+'" data-en="'+esc(it.w)+'">'+(hid?'🇻🇳 '+esc(it.vi):esc(it.w))+'</span></div>'+(hid?'':ipaDiv(it.w))+
       (hid?'<div class="ex" style="display:none"></div>':'<div class="'+viCls+'">'+esc(it.vi)+'</div>')+hint+gmHtml(it,hid);
     var act=(hid?'<button class="btn sm" data-a="speak">👀 Xem câu tiếng Anh</button>':(mode==='recall'?'<button class="btn sm" data-a="show">Hiện nghĩa</button>':''))+btnOwn+btnDone;
     return '<div class="'+cls+'" data-id="'+it.id+'">'+body+ownBox+'<div class="act">'+act+'</div></div>';
@@ -118,7 +120,7 @@ function tpl(it){
   if(mode==='recall')act2='<button class="btn sm" data-a="show">Hiện nghĩa</button>'+act2;
   var hint2=mode==='cloze'&&!cz?'<div class="hint">Đoán từ theo nghĩa: <span class="say">'+esc(it.w)+'</span></div>':'';
   return '<div class="'+cls+'" data-id="'+it.id+'"'+(cz?' data-ans="'+esc(JSON.stringify(cz.ans))+'"':'')+'>'+
-    '<div class="top">'+wordHtml+viHtml+'</div>'+
+    '<div class="top">'+wordHtml+viHtml+'</div>'+(cz?'':ipaDiv(it.w))+
     '<div class="ex">'+exHtml+'</div>'+hint+gmHtml(it,!!cz)+hint2+ownBox+'<div class="act">'+act2+'</div></div>';
 }
 function matches(it){
@@ -168,7 +170,7 @@ list.addEventListener('click',function(e){
     document.getElementById('prog').innerHTML='Đã thuộc <b>'+Object.keys(store.done).length+'</b>/'+total;return}
   if(a==='show'){var v=card.querySelector('.vi');if(v)v.classList.add('show');return}
   if(a==='speak'){
-    var w=card.querySelector('.sentw');w.textContent=it.w;w.classList.add('say');
+    var w=card.querySelector('.sentw');w.textContent=it.w;w.classList.add('say');addIpa(card,it.w);
     var gm=card.querySelector('.gm.hid');if(gm)gm.classList.remove('hid');
     b.remove();return}
   if(a==='check'||a==='reveal'){
@@ -179,7 +181,7 @@ list.addEventListener('click',function(e){
       var stem=want.slice(0,Math.max(3,want.length-3));
       inp.className=(got===want||(got.length>=3&&want.indexOf(got)===0&&got.length>=want.length-3)||got===stem)?'ok':'no';
     });
-    if(a==='reveal'){var w2=card.querySelector('.wd');w2.textContent=it.w;w2.classList.add('say')}
+    if(a==='reveal'){var w2=card.querySelector('.wd');w2.textContent=it.w;w2.classList.add('say');addIpa(card,it.w)}
     var gm2=card.querySelector('.gm.hid');
     if(gm2&&(a==='reveal'||card.querySelectorAll('.ex input.ok').length===ins.length))gm2.classList.remove('hid');
   }
@@ -246,7 +248,7 @@ go.onclick=function(){
     out.innerHTML='<div class="m">Hãy nói câu này bằng tiếng Anh:</div><div class="big">'+esc(cur.vi)+'</div>'+
     '<ol><li><b>Nói 1:</b> nói thành câu hoàn chỉnh, đủ chủ ngữ và động từ.</li><li><b>Nói 2:</b> đổi một chi tiết cho đúng với bạn (tên, nơi, thời gian).</li><li><b>Nói 3:</b> hỏi lại bạn trò chuyện: <em>What about you?</em></li></ol>';
   }else{
-    out.innerHTML='<div class="big">'+esc(cur.w)+'</div><div class="m">'+esc(cur.vi)+'</div>'+
+    out.innerHTML='<div class="big">'+esc(cur.w)+'</div>'+ipaDiv(cur.w)+'<div class="m">'+esc(cur.vi)+'</div>'+
     '<ol><li><b>Nói 1:</b> dùng từ/cụm này để nói về <b>chính bạn</b>.</li><li><b>Nói 2:</b> thêm lý do bằng <em>because</em>, hoặc nối ý bằng <em>but / so</em>.</li><li><b>Nói 3:</b> hỏi lại bạn trò chuyện: <em>What about you?</em></li></ol>';
   }
 };

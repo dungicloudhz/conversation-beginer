@@ -116,6 +116,11 @@ details.tp>summary::-webkit-details-marker{display:none}
 .topnav a.active{color:var(--acc);border-bottom-color:var(--acc);background:var(--acc-dim)}
 .bar{top:41px}html{scroll-padding-top:110px}}
 @media(max-width:700px){h1{font-size:30px}.cmp{grid-template-columns:1fr}.bad{border-right:0;border-bottom:1px solid var(--border)}.tc{display:none}.cards{grid-template-columns:1fr}.pr .en{min-width:0}.prog{margin-left:0}}
+.ipa{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--teal);word-break:break-word;margin-top:-2px}
+.q .ipa{font-size:13px;margin:2px 0 4px}
+body.no-ipa .ipa{display:none}
+.ipa-tg{background:var(--s2);color:var(--muted);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.ipa-tg.on{background:rgba(48,216,192,.1);color:var(--teal);border-color:rgba(48,216,192,.5)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -160,6 +165,7 @@ details.tp>summary::-webkit-details-marker{display:none}
     <button data-m="cloze">✏️ Điền từ</button>
     <button data-m="recall">🙈 Che nghĩa</button>
   </div>
+  <button class="ipa-tg on" id="ipaTg" aria-pressed="true" title="Hiện / ẩn phiên âm IPA">🔤 Phiên âm</button>
   <div class="prog" id="prog"></div>
 </div></div>
 
@@ -187,9 +193,13 @@ details.tp>summary::-webkit-details-marker{display:none}
   <span>Tốc độ</span><button data-r=".7">Chậm</button><button data-r=".85" class="on">Vừa</button><button data-r="1">Nhanh</button>
 </div>
 
+<script src="vocab-data/master-cheat-sheet-ipa.js" defer></script>
+<script src="vocab-ipa.js" defer></script>
 <script src="vocab-data/advanced-vocabulary.js" defer></script>
 <script src="advanced-vocabulary.js" defer></script>
 
+<script>(function(){var b=document.getElementById('ipaTg'),K='a1-vocab-ipa';function set(on){document.body.classList.toggle('no-ipa',!on);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);try{localStorage.setItem(K,on?'1':'0')}catch(e){}}
+var v='1';try{v=localStorage.getItem(K)||'1'}catch(e){}set(v==='1');b.onclick=function(){set(!b.classList.contains('on'))};})();</script>
 <script src="nav.js" defer></script>
 </body>
 </html>

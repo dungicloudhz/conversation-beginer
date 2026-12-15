@@ -9,6 +9,8 @@ var store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 store.done=store.done||{};store.own=store.own||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function ipaDiv(w){var p=window.A1_ipa?window.A1_ipa(w):'';return p?'<div class="ipa">'+esc(p)+'</div>':''}
+function addIpa(card,w){if(!card.querySelector('.ipa'))card.querySelector('.top').insertAdjacentHTML('afterend',ipaDiv(w))}
 function rx(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 
 /* ---- chuẩn hoá dữ liệu: mỗi từ = {id,w,vi,ex} ---- */
@@ -106,7 +108,7 @@ function tpl(it){
   if(mode==='recall')act='<button class="btn sm" data-a="show">Hiện nghĩa</button>'+act;
   var hint=mode==='cloze'&&!hasClz&&!it.sent?'<div class="hint">Từ này đổi dạng trong câu, hãy đoán từ theo nghĩa: <span class="say">'+esc(it.w)+'</span></div>':'';
   return '<div class="w'+(done?' done':'')+(own?' open':'')+'" data-id="'+it.id+'"'+(hasClz?' data-ans="'+esc(JSON.stringify(mt.ans))+'"':'')+'>'+
-    '<div class="top">'+wordHtml+'<span class="'+viCls+'">'+esc(it.vi)+'</span></div>'+
+    '<div class="top">'+wordHtml+'<span class="'+viCls+'">'+esc(it.vi)+'</span></div>'+(mode==='cloze'&&hasClz?'':ipaDiv(it.w))+
     '<div class="ex">'+exHtml+'</div>'+
     (it.g?'<div class="gm'+(mode==='cloze'&&hasClz?' hid':'')+'"><b>NGỮ PHÁP</b>'+esc(it.g)+'</div>':'')+hint+
     '<div class="own"><textarea placeholder="Viết 1 câu về chính bạn với từ này…" aria-label="Câu của tôi">'+esc(own)+'</textarea><div class="hint">Gợi ý: đổi chủ ngữ, thêm because / but / so.</div></div>'+
@@ -201,7 +203,7 @@ list.addEventListener('click',function(e){
       var stem=want.slice(0,Math.max(3,want.length-3));
       inp.className=(got===want||(got.length>=3&&want.indexOf(got)===0&&got.length>=want.length-3)||got===stem)?'ok':'no';
     });
-    if(a==='reveal'){var w=card.querySelector('.wd');w.textContent=DATA_W(id);w.classList.add('say')}
+    if(a==='reveal'){var w=card.querySelector('.wd');w.textContent=DATA_W(id);w.classList.add('say');addIpa(card,DATA_W(id))}
     var gm=card.querySelector('.gm.hid');if(gm&&(a==='reveal'||card.querySelectorAll('.ex input.ok').length===ins.length))gm.classList.remove('hid');
   }
 });
@@ -231,7 +233,7 @@ function pick(){
 }
 go.onclick=function(){
   cur=pick();sh.disabled=false;
-  out.innerHTML='<div class="big">'+esc(cur.w)+'</div><div class="m">'+esc(cur.vi)+'</div>'+
+  out.innerHTML='<div class="big">'+esc(cur.w)+'</div>'+ipaDiv(cur.w)+'<div class="m">'+esc(cur.vi)+'</div>'+
   '<ol><li><b>Nói 1:</b> dùng từ này để nói về <b>chính bạn</b> (bắt đầu bằng <em>I…</em>).</li><li><b>Nói 2:</b> thêm lý do bằng <em>because</em>, hoặc nối ý bằng <em>but / so</em>.</li><li><b>Nói 3:</b> hỏi lại bạn trò chuyện: <em>What about you?</em></li></ol>';
 };
 sh.onclick=function(){
