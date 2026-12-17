@@ -85,6 +85,11 @@
     { group: "🎧 Luyện nghe", items: [
       ["Listening.html", "🎧", "Nghe chép theo chủ đề"],
     ]},
+    { group: "🔁 Ôn luyện từ vựng", items: [
+      ["Review-Cheat-Sheet.html", "🗂️", "Ôn luyện Master Cheat Sheet"],
+      ["Review-Master-Vocabulary.html", "📖", "Ôn luyện Từ vựng A1"],
+      ["Review-Advanced-Vocabulary.html", "🚀", "Ôn luyện Từ vựng nâng cao"],
+    ]},
     { group: "Tổng hợp & Luyện viết", items: [
       ["Master-Cheat-Sheet.html", "🗂️", "Master Cheat Sheet – Tổng hợp A1"],
       ["Master-Vocabulary.html", "📖", "Từ vựng A1 theo chủ đề"],

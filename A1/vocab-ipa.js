@@ -20,7 +20,7 @@ function one(text){
   if(!t)return '';
   var low=t.toLowerCase().replace(/[?!.]+$/,'');
   if(PH[low])return inner(PH[low]);
-  var ts=t.replace(/[?!.,:;"“”+–=]/g,' ').split(/\s+/).filter(Boolean),o=[];
+  var ts=t.replace(/[?!.,:;"“”+–—=]/g,' ').split(/\s+/).filter(Boolean),o=[];
   for(var i=0;i<ts.length;i++){var p=tok(ts[i]);if(!p)return null;if(p!==' ')o.push(p)}
   return o.join(' ');
 }
